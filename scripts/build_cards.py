@@ -71,14 +71,24 @@ def sprite(path, x, y, w, h):
     return hop(show(normal, "1;1;0;0;1") + show(icon, "0;0;1;1;0"))
 
 
+BADGES = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/badges"
+HOENN = range(17, 25)  # números das oito insígnias de Hoenn no PokeAPI
+
+
+def badge_row(x, y, size):
+    return "".join(image(download(f"{BADGES}/{number}.png"), x + index * (size + 8), y, size, size)
+                   for index, number in enumerate(HOENN))
+
+
 def trainer_card():
-    save("trainer.svg", 240, "TRAINER CARD", [
-        box(24, 58, 792, 164),
+    save("trainer.svg", 270, "TRAINER CARD", [
+        box(24, 58, 792, 194),
         text(40, 108, "ikcarooo", 48, weight=700),
-        text(40, 148, "Vibe Coder · Engenheiro de IA aprendiz", 19, "#1d5c9e"),
-        text(40, 182, "Vertex · Freelancer", 17, "#3f5a3a"),
-        sprite("ani-shiny/rayquaza", 590, 62, 200, 155),
-        '<g>' + text(420, 212, "PRESS START", 18, "#25351f", "middle", 700)
+        badge_row(40, 118, 28),
+        text(40, 178, "Vibe Coder · Engenheiro de IA aprendiz", 19, "#1d5c9e"),
+        text(40, 212, "Vertex · Freelancer", 17, "#3f5a3a"),
+        sprite("ani-shiny/rayquaza", 590, 75, 200, 160),
+        '<g>' + text(420, 242, "PRESS START", 18, "#25351f", "middle", 700)
         + '<animate attributeName="opacity" values="1;0" calcMode="discrete" '
           'dur="1.2s" repeatCount="indefinite"/></g>',
     ])
